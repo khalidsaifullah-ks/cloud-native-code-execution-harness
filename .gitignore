@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+frontend/node_modules/
+frontend/dist/
+learning/
+LEARN_PROJECT.md
+PROJECT_REPORT.md
+README.backup.md
+cloud_native_ai_coding_harness_blueprint.md
