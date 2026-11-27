@@ -1,14 +1,9 @@
-import { FormEvent, useState } from "react";
+import { useState } from "react";
 
-interface Props {
-  disabled: boolean;
-  onSend: (prompt: string) => void;
-}
-
-export function ChatInput({ disabled, onSend }: Props) {
+export function ChatInput({ disabled, onSend }) {
   const [value, setValue] = useState("");
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!value.trim() || disabled) return;
     onSend(value);
