@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { HarnessStatus, LlmConfig, RunMessage, SSEEvent } from "../types/events";
 
 export function useHarnessStream() {
-  const [runs, setRuns] = useState<RunMessage[]>([]);
-  const [status, setStatus] = useState<HarnessStatus>("Idle");
+  const [runs, setRuns] = useState([]);
+  const [status, setStatus] = useState("Idle");
   const [isStreaming, setIsStreaming] = useState(false);
 
-  const updateLatest = (updater: (run: RunMessage) => RunMessage) => {
+  const updateLatest = (updater) => {
     setRuns((prev) => {
       if (prev.length === 0) return prev;
       const next = [...prev];
@@ -15,7 +14,7 @@ export function useHarnessStream() {
     });
   };
 
-  const applyEvent = (ev: SSEEvent) => {
+  const applyEvent = (ev) => {
     if (ev.type === "status") {
       setStatus("Sandbox Ready");
       updateLatest((r) => ({ ...r, statusText: ev.message }));
@@ -44,7 +43,7 @@ export function useHarnessStream() {
     }
   };
 
-  const sendPrompt = async (prompt: string, llmConfig?: LlmConfig) => {
+  const sendPrompt = async (prompt, llmConfig) => {
     const trimmed = prompt.trim();
     if (!trimmed || isStreaming) return;
 
@@ -90,7 +89,7 @@ export function useHarnessStream() {
         for (const block of lines) {
           const line = block.split("\n").find((l) => l.startsWith("data: "));
           if (!line) continue;
-          applyEvent(JSON.parse(line.slice(6)) as SSEEvent);
+          applyEvent(JSON.parse(line.slice(6)));
         }
       }
     } catch (err) {
