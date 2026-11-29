@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { TraceItem } from "../types/events";
 
-function summarizeArgs(args: Record<string, unknown>): string {
-  if (typeof args.path === "string") return args.path;
-  if (typeof args.command === "string") return args.command;
+function summarizeArgs(args) {
+  if (typeof args?.path === "string") return args.path;
+  if (typeof args?.command === "string") return args.command;
   return "";
 }
 
-export function ExecutionTrace({ trace }: { trace: TraceItem }) {
+export function ExecutionTrace({ trace }) {
   const [open, setOpen] = useState(false);
   const done = trace.exit_code !== undefined;
   const ok = trace.exit_code === 0;
