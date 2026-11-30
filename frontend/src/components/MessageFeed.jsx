@@ -1,5 +1,4 @@
 import ReactMarkdown from "react-markdown";
-import { RunMessage } from "../types/events";
 import { ExecutionTrace } from "./ExecutionTrace";
 
 const EXAMPLES = [
@@ -8,12 +7,7 @@ const EXAMPLES = [
   "Write a Node.js script that parses JSON from stdin and formats it",
 ];
 
-interface Props {
-  runs: RunMessage[];
-  onExample: (prompt: string) => void;
-}
-
-export function MessageFeed({ runs, onExample }: Props) {
+export function MessageFeed({ runs, onExample }) {
   if (runs.length === 0) {
     return (
       <div className="flex flex-1 flex-col justify-center gap-3 py-8">
