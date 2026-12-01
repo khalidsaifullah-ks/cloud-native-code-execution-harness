@@ -1,6 +1,4 @@
-import { LlmConfig } from "../types/events";
-
-export const PROVIDER_PRESETS: Record<string, { label: string; base_url: string; model: string }> = {
+export const PROVIDER_PRESETS = {
   default: { label: "Server Default (.env)", base_url: "", model: "" },
   openrouter: {
     label: "OpenRouter",
@@ -25,13 +23,8 @@ export const PROVIDER_PRESETS: Record<string, { label: string; base_url: string;
   custom: { label: "Custom OpenAI-Compatible", base_url: "", model: "" },
 };
 
-interface Props {
-  config: LlmConfig;
-  onChange: (next: LlmConfig) => void;
-}
-
-export function ProviderPanel({ config, onChange }: Props) {
-  const selectProvider = (provider: string) => {
+export function ProviderPanel({ config, onChange }) {
+  const selectProvider = (provider) => {
     const preset = PROVIDER_PRESETS[provider] ?? PROVIDER_PRESETS.custom;
     onChange({
       provider,
