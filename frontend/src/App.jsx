@@ -3,12 +3,11 @@ import { ChatInput } from "./components/ChatInput";
 import { MessageFeed } from "./components/MessageFeed";
 import { ProviderPanel, PROVIDER_PRESETS } from "./components/ProviderPanel";
 import { useHarnessStream } from "./hooks/useHarnessStream";
-import { LlmConfig } from "./types/events";
 
 const STORAGE_KEY = "harness_llm_config";
-const DEFAULT_CFG: LlmConfig = { provider: "default", api_key: "", base_url: "", model: "" };
+const DEFAULT_CFG = { provider: "default", api_key: "", base_url: "", model: "" };
 
-const dotColor: Record<string, string> = {
+const dotColor = {
   Idle: "bg-[#8A8880]",
   "Sandbox Ready": "bg-[#1D4ED8]",
   Running: "bg-[#B45309]",
@@ -18,7 +17,7 @@ const dotColor: Record<string, string> = {
 export default function App() {
   const { runs, status, isStreaming, sendPrompt } = useHarnessStream();
   const [showProvider, setShowProvider] = useState(false);
-  const [llmConfig, setLlmConfig] = useState<LlmConfig>(() => {
+  const [llmConfig, setLlmConfig] = useState(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       return raw ? { ...DEFAULT_CFG, ...JSON.parse(raw) } : DEFAULT_CFG;
