@@ -18,6 +18,10 @@ def _s3_config() -> tuple[str, str, str, str]:
 
 def _client():
     endpoint, key_id, secret, _ = _s3_config()
+    if "localhost" in endpoint or "127.0.0.1" in endpoint:
+        no_proxy = os.environ.get("NO_PROXY", "")
+        if "localhost" not in no_proxy:
+            os.environ["NO_PROXY"] = ",".join(filter(None, [no_proxy, "localhost", "127.0.0.1"]))
     return boto3.client(
         "s3",
         endpoint_url=endpoint,
