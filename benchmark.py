@@ -62,7 +62,7 @@ async def run_mock_llm_tiers(tiers: list[int]) -> None:
         stderr=subprocess.DEVNULL,
     )
     try:
-        async with httpx.AsyncClient(timeout=120.0) as client:
+        async with httpx.AsyncClient(timeout=120.0, trust_env=False) as client:
             for _ in range(40):
                 try:
                     r = await client.get("http://127.0.0.1:8011/api/health")
